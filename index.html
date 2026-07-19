@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Garden Studio - Premium Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Efek Glow & Font Khusus */
+        .glow-green { text-shadow: 0 0 10px rgba(34, 197, 94, 0.5); }
+        .glow-amber { text-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
+        .glow-cyan { text-shadow: 0 0 10px rgba(6, 182, 212, 0.5); }
+    </style>
+</head>
+<body class="bg-[#05130f] text-slate-200 font-sans min-h-screen p-4 md:p-8 relative overflow-x-hidden selection:bg-emerald-800">
+
+    <!-- DEKORASI DAUN DI POJOK (Aesthetic Touch) -->
+    <div class="absolute -top-6 -left-6 text-7xl opacity-20 pointer-events-none select-none">🌿</div>
+    <div class="absolute -bottom-6 -right-6 text-7xl opacity-20 pointer-events-none select-none">🌱</div>
+
+    <!-- MAIN CONTAINER (Max width dibuat lebih rapat agar pas tanpa sidebar) -->
+    <div class="max-w-5xl mx-auto space-y-5 relative z-10">
+        
+        <!-- HEADER PANEL -->
+        <header class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-6 shadow-2xl backdrop-blur-md">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-[#0d2a23] border border-emerald-500/30 flex items-center justify-center text-2xl shadow-inner shadow-emerald-500/10">
+                    🌿
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide text-white">Smart Garden</h1>
+                    <p class="text-xs text-emerald-500/60 tracking-widest uppercase mt-0.5">Studio Monitor</p>
+                </div>
+            </div>
+            
+            <!-- Status Widget Tanggal & Cuaca -->
+            <div class="flex items-center gap-3 text-xs font-mono">
+                <div class="bg-[#071915] border border-emerald-950 px-3 py-2 rounded-xl flex items-center gap-2">
+                    <span>📅</span> <span class="text-emerald-400">18 Juli 2026</span>
+                </div>
+                <div class="bg-[#071915] border border-emerald-950 px-3 py-2 rounded-xl flex items-center gap-2">
+                    <span>☀️</span> <span class="text-yellow-500">28°C</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- GRID UTAMA: STATUS SERVER + KARTU SENSOR -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            
+            <!-- System Status Card -->
+            <div class="bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-5 flex flex-col justify-between shadow-lg backdrop-blur-md">
+                <p class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">System Status</p>
+                <div class="my-3 flex items-center gap-3">
+                    <span id="server-status-dot" class="w-3 h-3 rounded-full bg-green-400 animate-pulse shadow-[0_0_10px_#4ade80]"></span>
+                    <div>
+                        <h3 id="server-status-text" class="text-base font-bold text-green-400 glow-green">Online</h3>
+                        <p class="text-[10px] text-slate-500">Sistem berjalan normal</p>
+                    </div>
+                </div>
+                <div class="text-[10px] text-slate-400 border-t border-emerald-950/40 pt-2 flex justify-between">
+                    <span>Jam:</span> <span id="server-time" class="font-mono text-emerald-400">13:45:22</span>
+                </div>
+            </div>
+
+            <!-- Soil Metric Card -->
+            <div class="bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-5 flex flex-col justify-between shadow-lg backdrop-blur-md">
+                <div class="flex justify-between items-center">
+                    <span class="text-[11px] font-bold text-amber-600/80 uppercase tracking-wider">🌱 Soil Moisture</span>
+                    <span id="soil-status" class="text-[9px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded font-mono border border-amber-500/20">KERING</span>
+                </div>
+                <div class="my-3 flex items-baseline gap-1">
+                    <span id="soil-value" class="text-3xl font-bold text-amber-500 font-mono tracking-tight glow-amber">4095</span>
+                    <span class="text-[10px] text-slate-500 font-mono">ADC</span>
+                </div>
+                <div class="w-full bg-emerald-950/60 h-1 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-amber-600 to-amber-400 h-full w-[85%] rounded-full shadow-[0_0_5px_#f59e0b]"></div>
+                </div>
+            </div>
+
+            <!-- LDR Metric Card -->
+            <div class="bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-5 flex flex-col justify-between shadow-lg backdrop-blur-md">
+                <div class="flex justify-between items-center">
+                    <span class="text-[11px] font-bold text-yellow-600/80 uppercase tracking-wider">☀️ Light Intensity</span>
+                    <span id="ldr-status" class="text-[9px] bg-yellow-500/10 text-yellow-400 px-2 py-0.5 rounded font-mono border border-yellow-500/20">REDUP</span>
+                </div>
+                <div class="my-3 flex items-baseline gap-1">
+                    <span id="ldr-value" class="text-3xl font-bold text-yellow-400 font-mono tracking-tight glow-amber">2850</span>
+                    <span class="text-[10px] text-slate-500 font-mono">lux</span>
+                </div>
+                <div class="w-full bg-emerald-950/60 h-1 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-yellow-300 h-full w-[60%] rounded-full shadow-[0_0_5px_#eab308]"></div>
+                </div>
+            </div>
+
+            <!-- Water Metric Card -->
+            <div class="bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-5 flex flex-col justify-between shadow-lg backdrop-blur-md">
+                <div class="flex justify-between items-center">
+                    <span class="text-[11px] font-bold text-cyan-600/80 uppercase tracking-wider">💧 Water Level</span>
+                    <span id="water-status" class="text-[9px] bg-cyan-500/10 text-cyan-400 px-2 py-0.5 rounded font-mono border border-cyan-500/20">CUKUP</span>
+                </div>
+                <div class="my-3 flex items-baseline gap-1">
+                    <span id="water-value" class="text-3xl font-bold text-cyan-400 font-mono tracking-tight glow-cyan">1170</span>
+                    <span class="text-[10px] text-slate-500 font-mono">ml</span>
+                </div>
+                <div class="w-full bg-emerald-950/60 h-1 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-cyan-500 to-cyan-300 h-full w-[70%] rounded-full shadow-[0_0_5px_#06b6d4]"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LOWER GRID: PERANGKAT AKTIF & GRAFIK -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            
+            <!-- Perangkat Aktif Control Box (4 Kolom) -->
+            <div class="md:col-span-4 bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-5 shadow-lg backdrop-blur-md flex flex-col justify-center">
+                <p class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                    <span>🔌</span> PERANGKAT AKTIF
+                </p>
+                
+                <!-- Pompa Air Switch UI -->
+                <div class="flex items-center justify-between bg-[#061612] border border-emerald-950/40 p-3 rounded-xl mb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">🚿</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Pompa Air</h4>
+                            <p class="text-[10px] text-slate-500">Penyiraman tanaman</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="pump-status" class="text-[10px] text-emerald-400 font-bold">ON</span>
+                        <!-- BERHASIL DITAMBAHKAN ID TOGGLE DI SINI -->
+                        <div id="pump-toggle" class="w-8 h-4 bg-emerald-500 rounded-full p-0.5 cursor-pointer flex justify-end">
+                            <div class="bg-white w-3 h-3 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lampu UV Switch UI -->
+                <div class="flex items-center justify-between bg-[#061612] border border-emerald-950/40 p-3 rounded-xl">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">💡</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Lampu UV</h4>
+                            <p class="text-[10px] text-slate-500">Pencahayaan buatan</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="lamp-status" class="text-[10px] text-slate-600 font-bold">OFF</span>
+                        <!-- BERHASIL DITAMBAHKAN ID TOGGLE DI SINI -->
+                        <div id="lamp-toggle" class="w-8 h-4 bg-emerald-950 border border-emerald-900 rounded-full p-0.5 cursor-pointer flex justify-start">
+                            <div class="bg-emerald-800 w-3 h-3 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grafik Analisis Data Kebun (8 Kolom) -->
+            <div class="md:col-span-8 bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-5 shadow-lg backdrop-blur-md flex flex-col justify-between">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="font-bold text-sm text-white">Analisis Data Kebun Realtime</h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Metrik sinkronisasi sensor multi-jalur</p>
+                    </div>
+                    <!-- Range Time Button -->
+                    <div class="flex bg-[#061612] border border-emerald-950 p-0.5 rounded-lg text-[9px] font-mono text-slate-400">
+                        <span class="bg-emerald-900/50 text-emerald-400 px-2 py-1 rounded-md cursor-pointer font-bold">1 Jam</span>
+                        <span class="px-2 py-1 cursor-pointer hover:text-white">6 Jam</span>
+                        <span class="px-2 py-1 cursor-pointer hover:text-white">1 Hari</span>
+                    </div>
+                </div>
+
+                <!-- Canvas Chart.js -->
+                <div class="h-56 bg-[#061612]/40 rounded-xl border border-emerald-950/40 p-2 relative">
+                    <canvas id="iotChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER WATERMARK -->
+    <footer class="max-w-5xl mx-auto mt-8 pt-4 border-t border-emerald-950/60 flex justify-between items-center text-[10px] font-mono text-slate-600 relative z-10">
+        <p>© 2026 ECOSYSTEM MANAGEMENT | Smart Garden Monitor v2.1.0</p>
+        <div class="flex gap-4 text-xs opacity-40">
+            <span>🌐</span> <span>✈️</span> <span>💬</span>
+        </div>
+    </footer>
+
+    <!-- Panggil Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Hubungkan ke file script.js kamu -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Custom CSS Tambahan */
+
+/* Mengatur transisi halus saat ada pembaruan visual */
+* {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Kustomisasi scrollbar browser agar tema senada dengan dashboard dark mode */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a; /* Slate 900 */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155; /* Slate 700 */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #059669; /* Emerald 600 */
+}
