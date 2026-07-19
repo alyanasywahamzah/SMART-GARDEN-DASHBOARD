@@ -48,20 +48,17 @@
         <!-- GRID UTAMA: STATUS SERVER + KARTU SENSOR -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
             
-            <!-- System Status Card -->
-            <div class="bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-5 flex flex-col justify-between shadow-lg backdrop-blur-md">
-                <p class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">System Status</p>
-                <div class="my-3 flex items-center gap-3">
-                    <span id="server-status-dot" class="w-3 h-3 rounded-full bg-green-400 animate-pulse shadow-[0_0_10px_#4ade80]"></span>
-                    <div>
-                        <h3 id="server-status-text" class="text-base font-bold text-green-400 glow-green">Online</h3>
-                        <p class="text-[10px] text-slate-500">Sistem berjalan normal</p>
-                    </div>
-                </div>
-                <div class="text-[10px] text-slate-400 border-t border-emerald-950/40 pt-2 flex justify-between">
-                    <span>Jam:</span> <span id="server-time" class="font-mono text-emerald-400">13:45:22</span>
-                </div>
-            </div>
+            <!-- System Status Card (VERSI TANPA JAM) -->
+<div class="bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-5 flex flex-col justify-center shadow-lg backdrop-blur-md min-h-[140px]">
+    <p class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">System Status</p>
+    <div class="my-3 flex items-center gap-3">
+        <span id="server-status-dot" class="w-3 h-3 rounded-full bg-green-400 animate-pulse shadow-[0_0_10px_#4ade80]"></span>
+        <div>
+            <h3 id="server-status-text" class="text-base font-bold text-green-400 glow-green">Online</h3>
+            <p id="server-status-desc" class="text-[10px] text-slate-500">Sistem berjalan normal</p>
+        </div>
+    </div>
+</div>
 
             <!-- Soil Metric Card -->
             <div class="bg-[#091f1a]/80 border border-emerald-950/60 rounded-3xl p-5 flex flex-col justify-between shadow-lg backdrop-blur-md">
